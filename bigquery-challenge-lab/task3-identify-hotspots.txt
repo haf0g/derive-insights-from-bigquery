@@ -1,0 +1,20 @@
+/*
+Build a query that will answer "List all the states in the United States of America that had more than 2500 confirmed cases on April 20, 2020?" The query needs to return the State Name and the corresponding confirmed cases arranged in descending order. Name of the fields to return state and total_confirmed_cases.
+Columns to reference:
+
+country_code
+subregion1_name (for state information)
+cumulative_confirmed
+*/
+
+
+select state_name,total_confirmed_cases
+from (
+  select subregion1_name as state_name, SUM(cumulative_confirmed) as total_confirmed_cases
+  from `bigquery-public-data.covid19_open_data.covid19_open_data`
+  where country_code='US'
+  and date = '2020-06-10'
+  group by state_name
+  order by total_confirmed_cases desc
+)
+where total_confirmed_cases > 2500

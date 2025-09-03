@@ -1,0 +1,38 @@
+/*
+Build a query to list the recovery rates of countries arranged in descending order (limit to Limit Value) upto the date May 10, 2020.
+Restrict the query to only those countries having more than 50K confirmed cases.
+
+The query needs to return the following fields: country, recovered_cases, confirmed_cases, recovery_rate.
+Columns to reference:
+
+country_name
+cumulative_confirmed
+cumulative_recovered
+*/
+
+
+with recovery_rates(
+ 
+select 
+country_name as country,
+SUM(cumulative_recovered) as recovered_cases,
+SUM(cumulative_confirmed) as confirmed_cases,
+SAFE_DIVIDE(SUM(cumulative_recovered), SUM(cumulative_confirmed))as recovery_rate
+
+from `bigquery-public-data.covid19_open_data.covid19_open_data`
+where date ='2020-05-10'
+group by country_name
+HAVING confirmed_cases > 50000
+
+)
+
+select
+country,
+recovered_cases,
+confirmed_cases,
+recovery_rate
+
+from recovery_rates
+order by  recovery_rate desc
+LIMIT 20
+

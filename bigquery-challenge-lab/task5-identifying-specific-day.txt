@@ -1,0 +1,19 @@
+/*
+Build a query that will answer: "On what day did the total number of deaths cross 14000 in Italy?" The query should return the date in the format yyyy-mm-dd.
+Columns to reference:
+
+country_name
+cumulative_deceased
+*/
+
+select 
+ date
+from 
+ `bigquery-public-data.covid19_open_data.covid19_open_data`
+where 
+ country_name='Italy'
+and 
+ cumulative_deceased > 14000
+order by 
+ date 
+Limit 1
