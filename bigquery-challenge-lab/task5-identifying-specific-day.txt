@@ -5,15 +5,21 @@ Columns to reference:
 country_name
 cumulative_deceased
 */
-
-select 
- date
-from 
- `bigquery-public-data.covid19_open_data.covid19_open_data`
-where 
- country_name='Italy'
-and 
- cumulative_deceased > 14000
-order by 
- date 
-Limit 1
+SELECT
+  date
+FROM (
+  SELECT
+    date,
+    SUM(cumulative_deceased) AS total_deaths
+  FROM
+    `bigquery-public-data.covid19_open_data.covid19_open_data`
+  WHERE
+    country_name = 'Italy'
+  GROUP BY
+    date
+)
+WHERE
+  total_deaths > 14000
+ORDER BY
+  date ASC
+LIMIT 1
